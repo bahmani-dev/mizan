@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import '../../../core/error/failures.dart';
 import '../../area/domain/area_calculator.dart';
@@ -16,11 +16,15 @@ class _FormTool extends StatefulWidget {
 }
 
 class _FormToolState extends State<_FormTool> {
-  late final ctrls = [for (final _ in widget.labelKeys) TextEditingController()];
+  late final ctrls = [
+    for (final _ in widget.labelKeys) TextEditingController()
+  ];
   String out = '';
 
   void _run() {
-    final vals = ctrls.map((c) => double.tryParse(c.text.trim().replaceAll(',', '.'))).toList();
+    final vals = ctrls
+        .map((c) => double.tryParse(c.text.trim().replaceAll(',', '.')))
+        .toList();
     setState(() {
       if (vals.contains(null)) {
         out = 'error_invalid'.tr();
@@ -45,8 +49,10 @@ class _FormToolState extends State<_FormTool> {
               padding: const EdgeInsets.only(bottom: 12),
               child: TextField(
                 controller: ctrls[i],
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: widget.labelKeys[i].tr()),
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                decoration:
+                    InputDecoration(labelText: widget.labelKeys[i].tr()),
               ),
             ),
           FilledButton(onPressed: _run, child: Text('calculate'.tr())),
@@ -69,15 +75,28 @@ class PercentageScreen extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(
             title: Text('percentage'.tr()),
-            bottom: TabBar(tabs: [Tab(text: 'pct_of'.tr()), Tab(text: 'pct_what'.tr()), Tab(text: 'pct_change'.tr())]),
+            bottom: TabBar(tabs: [
+              Tab(text: 'pct_of'.tr()),
+              Tab(text: 'pct_what'.tr()),
+              Tab(text: 'pct_change'.tr())
+            ]),
           ),
           body: TabBarView(children: [
-            _Embedded(_FormTool('pct_of', const ['percent', 'amount'],
-                (v) => '${_n(v[0])}% × ${_n(v[1])} / 100 = ${_n(PercentageCalculator.percentOf(v[0], v[1]))}')),
-            _Embedded(_FormTool('pct_what', const ['part', 'whole'],
-                (v) => '${_n(v[0])} / ${_n(v[1])} × 100 = ${_n(PercentageCalculator.whatPercent(v[0], v[1]))}%')),
-            _Embedded(_FormTool('pct_change', const ['from', 'to'],
-                (v) => '(${_n(v[1])} − ${_n(v[0])}) / ${_n(v[0])} × 100 = ${_n(PercentageCalculator.change(v[0], v[1]))}%')),
+            _Embedded(_FormTool(
+                'pct_of',
+                const ['percent', 'amount'],
+                (v) =>
+                    '${_n(v[0])}% × ${_n(v[1])} / 100 = ${_n(PercentageCalculator.percentOf(v[0], v[1]))}')),
+            _Embedded(_FormTool(
+                'pct_what',
+                const ['part', 'whole'],
+                (v) =>
+                    '${_n(v[0])} / ${_n(v[1])} × 100 = ${_n(PercentageCalculator.whatPercent(v[0], v[1]))}%')),
+            _Embedded(_FormTool(
+                'pct_change',
+                const ['from', 'to'],
+                (v) =>
+                    '(${_n(v[1])} − ${_n(v[0])}) / ${_n(v[0])} × 100 = ${_n(PercentageCalculator.change(v[0], v[1]))}%')),
           ]),
         ),
       );
@@ -88,19 +107,26 @@ class _Embedded extends StatelessWidget {
   final _FormTool tool;
   const _Embedded(this.tool);
   @override
-  Widget build(BuildContext context) => MediaQuery.removePadding(context: context, removeTop: true, child: tool);
+  Widget build(BuildContext context) =>
+      MediaQuery.removePadding(context: context, removeTop: true, child: tool);
 }
 
 class AreaScreen extends StatelessWidget {
   const AreaScreen({super.key});
   @override
-  Widget build(BuildContext context) => _FormTool('area', const ['length_m', 'width_m'],
-      (v) => '${_n(v[0])} × ${_n(v[1])} = ${_n(AreaCalculator.rectangle(v[0], v[1]))} m²');
+  Widget build(BuildContext context) => _FormTool(
+      'area',
+      const ['length_m', 'width_m'],
+      (v) =>
+          '${_n(v[0])} × ${_n(v[1])} = ${_n(AreaCalculator.rectangle(v[0], v[1]))} m²');
 }
 
 class VolumeScreen extends StatelessWidget {
   const VolumeScreen({super.key});
   @override
-  Widget build(BuildContext context) => _FormTool('volume', const ['length_m', 'width_m', 'height_m'],
-      (v) => '${_n(v[0])} × ${_n(v[1])} × ${_n(v[2])} = ${_n(VolumeCalculator.box(v[0], v[1], v[2]))} m³');
+  Widget build(BuildContext context) => _FormTool(
+      'volume',
+      const ['length_m', 'width_m', 'height_m'],
+      (v) =>
+          '${_n(v[0])} × ${_n(v[1])} × ${_n(v[2])} = ${_n(VolumeCalculator.box(v[0], v[1], v[2]))} m³');
 }

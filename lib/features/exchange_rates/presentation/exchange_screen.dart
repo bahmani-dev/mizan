@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/error/failure_l10n.dart';
@@ -33,7 +33,9 @@ class _ExchangeScreenState extends ConsumerState<ExchangeScreen> {
   DateTime _firstDate(List<Currency> list) {
     var first = DateTime(1999, 1, 4);
     for (final c in list) {
-      if ((c.code == base || c.code == quote) && c.startDate != null && c.startDate!.isAfter(first)) {
+      if ((c.code == base || c.code == quote) &&
+          c.startDate != null &&
+          c.startDate!.isAfter(first)) {
         first = c.startDate!;
       }
     }
@@ -99,7 +101,8 @@ class _ExchangeScreenState extends ConsumerState<ExchangeScreen> {
         result = null;
       });
 
-  Widget _picker(List<Currency> list, String label, String value, ValueChanged<String> onChanged) {
+  Widget _picker(List<Currency> list, String label, String value,
+      ValueChanged<String> onChanged) {
     final selected = list.any((c) => c.code == value) ? value : list.first.code;
     return DropdownMenu<String>(
       key: ValueKey('$label-$selected'),
@@ -109,13 +112,15 @@ class _ExchangeScreenState extends ConsumerState<ExchangeScreen> {
       enableFilter: true,
       requestFocusOnTap: true,
       dropdownMenuEntries: [
-        for (final c in list) DropdownMenuEntry(value: c.code, label: '${c.code} – ${c.name}'),
+        for (final c in list)
+          DropdownMenuEntry(value: c.code, label: '${c.code} – ${c.name}'),
       ],
       onSelected: (v) {
-        if (v != null) setState(() {
-          onChanged(v);
-          result = null;
-        });
+        if (v != null)
+          setState(() {
+            onChanged(v);
+            result = null;
+          });
       },
     );
   }
@@ -135,7 +140,9 @@ class _ExchangeScreenState extends ConsumerState<ExchangeScreen> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Text(failureMessage(e), textAlign: TextAlign.center),
               const SizedBox(height: 12),
-              FilledButton(onPressed: () => ref.invalidate(currenciesProvider), child: Text('retry'.tr())),
+              FilledButton(
+                  onPressed: () => ref.invalidate(currenciesProvider),
+                  child: Text('retry'.tr())),
             ]),
           ),
         ),
@@ -143,7 +150,10 @@ class _ExchangeScreenState extends ConsumerState<ExchangeScreen> {
           _picker(list, 'from_currency'.tr(), base, (v) => base = v),
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: IconButton(tooltip: 'swap'.tr(), icon: const Icon(Icons.swap_vert), onPressed: _swap),
+            child: IconButton(
+                tooltip: 'swap'.tr(),
+                icon: const Icon(Icons.swap_vert),
+                onPressed: _swap),
           ),
           _picker(list, 'to_currency'.tr(), quote, (v) => quote = v),
           const SizedBox(height: 16),
@@ -165,16 +175,23 @@ class _ExchangeScreenState extends ConsumerState<ExchangeScreen> {
           if (useDate)
             OutlinedButton.icon(
               icon: const Icon(Icons.calendar_today),
-              label: Text(date == null ? 'select_date'.tr() : RateRules.iso(date!)),
+              label: Text(
+                  date == null ? 'select_date'.tr() : RateRules.iso(date!)),
               onPressed: () => _pickDate(list),
             ),
           const SizedBox(height: 16),
-          FilledButton(onPressed: loading ? null : _convert, child: Text('convert'.tr())),
-          if (loading) const Padding(padding: EdgeInsets.only(top: 16), child: LinearProgressIndicator()),
+          FilledButton(
+              onPressed: loading ? null : _convert,
+              child: Text('convert'.tr())),
+          if (loading)
+            const Padding(
+                padding: EdgeInsets.only(top: 16),
+                child: LinearProgressIndicator()),
           if (error != null)
             Padding(
               padding: const EdgeInsets.only(top: 16),
-              child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              child: Text(error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ),
           if (result case final r?) _ResultCard(r),
           const SizedBox(height: 16),
@@ -202,7 +219,8 @@ class _ResultCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Directionality(
             textDirection: TextDirection.ltr,
-            child: Text('${formatAmount(r.converted)} ${rate.quote}', style: text.headlineMedium),
+            child: Text('${formatAmount(r.converted)} ${rate.quote}',
+                style: text.headlineMedium),
           ),
           const SizedBox(height: 4),
           Directionality(
@@ -215,16 +233,22 @@ class _ResultCard extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             r.usedDifferentDate
-                ? 'rate_date_note'.tr(args: [RateRules.iso(r.requestedDate!), RateRules.iso(rate.rateDate)])
+                ? 'rate_date_note'.tr(args: [
+                    RateRules.iso(r.requestedDate!),
+                    RateRules.iso(rate.rateDate)
+                  ])
                 : 'rate_date'.tr(args: [RateRules.iso(rate.rateDate)]),
             style: text.bodySmall,
           ),
           const SizedBox(height: 4),
-          Text('updated'.tr(args: [formatDateTime(rate.fetchedAt)]), style: text.bodySmall),
+          Text('updated'.tr(args: [formatDateTime(rate.fetchedAt)]),
+              style: text.bodySmall),
           const SizedBox(height: 8),
           FreshnessChip(r.freshness),
           if (freshnessNoteKey(r.freshness) case final k?)
-            Padding(padding: const EdgeInsets.only(top: 4), child: Text(k.tr(), style: text.bodySmall)),
+            Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(k.tr(), style: text.bodySmall)),
         ]),
       ),
     );

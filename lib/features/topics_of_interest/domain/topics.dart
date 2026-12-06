@@ -2,4 +2,4 @@
 const topicKeys = ['calculator', 'percentage', 'distance', 'currency', 'gold', 'area', 'volume', 'shareholder'];
 
 /// Tools that have a working screen in the current build.
-const implementedToolKeys = ['calculator', 'percentage', 'area', 'volume', 'currency'];
+const implementedToolKeys = ['calculator', 'percentage', 'area', 'volume'];

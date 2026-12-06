@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,7 +21,8 @@ class RatesCard extends ConsumerWidget {
         onTap: () => context.push('/exchange'),
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               const Icon(Icons.currency_exchange),
               const SizedBox(width: 8),
@@ -29,7 +30,9 @@ class RatesCard extends ConsumerWidget {
               IconButton(
                 tooltip: 'refresh'.tr(),
                 icon: const Icon(Icons.refresh),
-                onPressed: async.isLoading ? null : () => ref.read(dashboardRatesProvider.notifier).refresh(),
+                onPressed: async.isLoading
+                    ? null
+                    : () => ref.read(dashboardRatesProvider.notifier).refresh(),
               ),
             ]),
             if (async.isLoading) const LinearProgressIndicator(),
@@ -40,14 +43,20 @@ class RatesCard extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: Directionality(
                     textDirection: TextDirection.ltr,
-                    child: Text('1 ${r.quote} = ${formatRate(1 / r.rate)} ${r.base}', style: text.bodyLarge),
+                    child: Text(
+                        '1 ${r.quote} = ${formatRate(1 / r.rate)} ${r.base}',
+                        style: text.bodyLarge),
                   ),
                 ),
               const SizedBox(height: 8),
-              Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                FreshnessChip(data.freshness),
-                Text('updated'.tr(args: [formatDateTime(data.fetchedAt)]), style: text.bodySmall),
-              ]),
+              Wrap(
+                  spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    FreshnessChip(data.freshness),
+                    Text('updated'.tr(args: [formatDateTime(data.fetchedAt)]),
+                        style: text.bodySmall),
+                  ]),
               if (freshnessNoteKey(data.freshness) case final k?)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
@@ -61,7 +70,8 @@ class RatesCard extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(failureMessage(async.error!)),
               TextButton(
-                onPressed: () => ref.read(dashboardRatesProvider.notifier).refresh(),
+                onPressed: () =>
+                    ref.read(dashboardRatesProvider.notifier).refresh(),
                 child: Text('retry'.tr()),
               ),
             ],

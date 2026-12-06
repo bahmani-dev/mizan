@@ -12,7 +12,7 @@ class MizanApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: 'Mizan',
-      routerConfig: router,
+      routerConfig: ref.watch(routerProvider),
       theme: MizanTheme.light(),
       darkTheme: MizanTheme.dark(),
       themeMode: ref.watch(themeModeProvider),
