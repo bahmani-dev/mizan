@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,7 +32,8 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
         body: Column(children: [
           Expanded(
             child: ListView(padding: const EdgeInsets.all(16), children: [
-              Text('topics_subtitle'.tr(), style: Theme.of(context).textTheme.bodyLarge),
+              Text('topics_subtitle'.tr(),
+                  style: Theme.of(context).textTheme.bodyLarge),
               const SizedBox(height: 16),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final k in topicKeys)
@@ -40,7 +41,8 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
                     avatar: Icon(topicIcons[k], size: 18),
                     label: Text('topic_$k'.tr()),
                     selected: selected.contains(k),
-                    onSelected: (v) => setState(() => v ? selected.add(k) : selected.remove(k)),
+                    onSelected: (v) => setState(
+                        () => v ? selected.add(k) : selected.remove(k)),
                   ),
               ]),
             ]),
@@ -52,7 +54,9 @@ class _TopicsScreenState extends ConsumerState<TopicsScreen> {
                 if (selected.isEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Text('select_one'.tr(), style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                    child: Text('select_one'.tr(),
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.error)),
                   ),
                 SizedBox(
                   width: double.infinity,

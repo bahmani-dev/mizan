@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/error/failure_l10n.dart';
@@ -19,8 +19,10 @@ class GoldScreen extends ConsumerStatefulWidget {
 class _GoldScreenState extends ConsumerState<GoldScreen> {
   final _weight = TextEditingController();
   final _manual = TextEditingController();
-  final _pctA = TextEditingController(); // buy: additional charges | sell: deductions
-  final _pctB = TextEditingController(); // buy: other fees        | sell: other charges
+  final _pctA =
+      TextEditingController(); // buy: additional charges | sell: deductions
+  final _pctB =
+      TextEditingController(); // buy: other fees        | sell: other charges
 
   bool isBuy = true, manual = false, priceLoading = false;
   int karat = 21;
@@ -49,7 +51,8 @@ class _GoldScreenState extends ConsumerState<GoldScreen> {
       priceError = null;
     });
     try {
-      final p = await ref.read(localGoldPriceProvider)(currency: currency, forceRefresh: force);
+      final p = await ref.read(localGoldPriceProvider)(
+          currency: currency, forceRefresh: force);
       if (mounted) setState(() => live = p);
     } catch (e) {
       if (mounted) {
@@ -63,12 +66,14 @@ class _GoldScreenState extends ConsumerState<GoldScreen> {
     }
   }
 
-  double? _pct(TextEditingController c) => c.text.trim().isEmpty ? 0 : parseLocalizedNumber(c.text);
+  double? _pct(TextEditingController c) =>
+      c.text.trim().isEmpty ? 0 : parseLocalizedNumber(c.text);
 
   void _calculate() {
     final weight = parseLocalizedNumber(_weight.text);
     final a = _pct(_pctA), b = _pct(_pctB);
-    final price24 = manual ? parseLocalizedNumber(_manual.text) : live?.pricePerGram24k;
+    final price24 =
+        manual ? parseLocalizedNumber(_manual.text) : live?.pricePerGram24k;
     if (!manual && live == null) {
       setState(() {
         result = null;
@@ -86,9 +91,17 @@ class _GoldScreenState extends ConsumerState<GoldScreen> {
     try {
       final r = isBuy
           ? GoldCalculator.buy(
-              weightGrams: weight, karat: karat, price24kPerGram: price24, additionalChargesPct: a, otherFeesPct: b)
+              weightGrams: weight,
+              karat: karat,
+              price24kPerGram: price24,
+              additionalChargesPct: a,
+              otherFeesPct: b)
           : GoldCalculator.sell(
-              weightGrams: weight, karat: karat, price24kPerGram: price24, deductionsPct: a, otherChargesPct: b);
+              weightGrams: weight,
+              karat: karat,
+              price24kPerGram: price24,
+              deductionsPct: a,
+              otherChargesPct: b);
       setState(() {
         result = r;
         error = null;
@@ -109,8 +122,14 @@ class _GoldScreenState extends ConsumerState<GoldScreen> {
       body: ListView(padding: const EdgeInsets.all(16), children: [
         SegmentedButton<bool>(
           segments: [
-            ButtonSegment(value: true, label: Text('buy'.tr()), icon: const Icon(Icons.shopping_cart)),
-            ButtonSegment(value: false, label: Text('sell'.tr()), icon: const Icon(Icons.sell)),
+            ButtonSegment(
+                value: true,
+                label: Text('buy'.tr()),
+                icon: const Icon(Icons.shopping_cart)),
+            ButtonSegment(
+                value: false,
+                label: Text('sell'.tr()),
+                icon: const Icon(Icons.sell)),
           ],
           selected: {isBuy},
           onSelectionChanged: (s) => setState(() {
@@ -174,9 +193,11 @@ class _GoldScreenState extends ConsumerState<GoldScreen> {
         if (error != null)
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            child: Text(error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ),
-        if (result case final r?) _ResultCard(r, karat, manual ? currency : live!.currency),
+        if (result case final r?)
+          _ResultCard(r, karat, manual ? currency : live!.currency),
         const SizedBox(height: 16),
         Text('gold_disclaimer'.tr(), style: text.bodySmall),
         const GoldSourceLink(),
@@ -226,27 +247,42 @@ class _PriceBox extends StatelessWidget {
           if (manual)
             TextField(
               controller: manualCtrl,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(labelText: 'manual_price_label'.tr(args: [currency])),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(
+                  labelText: 'manual_price_label'.tr(args: [currency])),
             )
           else ...[
             Row(children: [
               Expanded(child: Text('live_price'.tr(), style: text.titleSmall)),
-              IconButton(tooltip: 'refresh'.tr(), icon: const Icon(Icons.refresh), onPressed: loading ? null : onRefresh),
+              IconButton(
+                  tooltip: 'refresh'.tr(),
+                  icon: const Icon(Icons.refresh),
+                  onPressed: loading ? null : onRefresh),
             ]),
             if (loading) const LinearProgressIndicator(),
             if (live case final p?) ...[
               Directionality(
                 textDirection: TextDirection.ltr,
-                child: Text('24K: ${formatAmount(p.pricePerGram24k)} ${p.currency} / g', style: text.titleMedium),
+                child: Text(
+                    '24K: ${formatAmount(p.pricePerGram24k)} ${p.currency} / g',
+                    style: text.titleMedium),
               ),
               const SizedBox(height: 4),
-              Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                FreshnessChip(p.freshness),
-                Text('gold_price_time'.tr(args: [formatDateTime(p.providerUpdatedAt)]), style: text.bodySmall),
-              ]),
+              Wrap(
+                  spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    FreshnessChip(p.freshness),
+                    Text(
+                        'gold_price_time'
+                            .tr(args: [formatDateTime(p.providerUpdatedAt)]),
+                        style: text.bodySmall),
+                  ]),
               if (freshnessNoteKey(p.freshness) case final k?)
-                Padding(padding: const EdgeInsets.only(top: 4), child: Text(k.tr(), style: text.bodySmall)),
+                Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(k.tr(), style: text.bodySmall)),
             ] else if (error != null) ...[
               Text(error!),
               Text('price_unavailable_manual'.tr(), style: text.bodySmall),
@@ -264,13 +300,17 @@ class _ResultCard extends StatelessWidget {
   final String currency;
   const _ResultCard(this.r, this.karat, this.currency);
 
-  Widget _row(BuildContext context, String label, String value, {bool bold = false}) {
-    final style = bold ? Theme.of(context).textTheme.titleMedium : Theme.of(context).textTheme.bodyMedium;
+  Widget _row(BuildContext context, String label, String value,
+      {bool bold = false}) {
+    final style = bold
+        ? Theme.of(context).textTheme.titleMedium
+        : Theme.of(context).textTheme.bodyMedium;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(children: [
         Expanded(child: Text(label, style: style)),
-        Directionality(textDirection: TextDirection.ltr, child: Text(value, style: style)),
+        Directionality(
+            textDirection: TextDirection.ltr, child: Text(value, style: style)),
       ]),
     );
   }
@@ -283,7 +323,8 @@ class _ResultCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          _row(context, 'price_at_karat'.tr(args: [karat.toString()]), '${formatAmount(r.pricePerGramAtKarat)} $currency'),
+          _row(context, 'price_at_karat'.tr(args: [karat.toString()]),
+              '${formatAmount(r.pricePerGramAtKarat)} $currency'),
           _row(context, 'pure_gold'.tr(), formatRate(r.pureWeight)),
           Directionality(
             textDirection: TextDirection.ltr,
@@ -296,13 +337,20 @@ class _ResultCard extends StatelessWidget {
             ),
           ),
           const Divider(),
-          _row(context, 'gross_value'.tr(), '${formatAmount(r.gross)} $currency', bold: true),
+          _row(
+              context, 'gross_value'.tr(), '${formatAmount(r.gross)} $currency',
+              bold: true),
           for (final l in r.lines)
-            _row(context, '${l.key.tr()}: ${formatRate(l.percent)}%', '$sign${formatAmount(l.amount)} $currency'),
-          _row(context, r.isBuy ? 'total_charges'.tr() : 'total_deductions'.tr(),
+            _row(context, '${l.key.tr()}: ${formatRate(l.percent)}%',
+                '$sign${formatAmount(l.amount)} $currency'),
+          _row(
+              context,
+              r.isBuy ? 'total_charges'.tr() : 'total_deductions'.tr(),
               '$sign${formatAmount(r.adjustmentsTotal)} $currency'),
           const Divider(),
-          _row(context, (r.isBuy ? 'final_buy' : 'final_sell').tr(), '${formatAmount(r.finalAmount)} $currency', bold: true),
+          _row(context, (r.isBuy ? 'final_buy' : 'final_sell').tr(),
+              '${formatAmount(r.finalAmount)} $currency',
+              bold: true),
         ]),
       ),
     );

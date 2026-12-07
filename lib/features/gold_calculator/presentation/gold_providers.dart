@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../exchange_rates/presentation/exchange_providers.dart';
 import '../../settings/presentation/settings_providers.dart';
+import '../../widgets/presentation/widget_providers.dart';
 import '../data/gold_api_config.dart';
 import '../data/gold_local_data_source.dart';
 import '../data/gold_price_repository_impl.dart';
@@ -29,8 +30,11 @@ class DashboardGoldNotifier extends AutoDisposeAsyncNotifier<LocalGoldPrice> {
   @override
   Future<LocalGoldPrice> build() => _load(false);
 
-  Future<LocalGoldPrice> _load(bool force) =>
-      ref.read(localGoldPriceProvider)(currency: dashboardTarget, forceRefresh: force);
+  Future<LocalGoldPrice> _load(bool force) async {
+    final g = await ref.read(localGoldPriceProvider)(currency: dashboardTarget, forceRefresh: force);
+    ref.read(widgetSyncProvider).update(gold: g, updatedAt: g.fetchedAt); // home-screen widget
+    return g;
+  }
 
   Future<void> refresh() async {
     state = const AsyncLoading<LocalGoldPrice>().copyWithPrevious(state);

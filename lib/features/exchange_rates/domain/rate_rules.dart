@@ -47,12 +47,12 @@ class FreshnessPolicy {
     required DateTime now,
     required bool fromNetwork,
     bool historical = false,
-    Duration fresh = freshWindow,
-    Duration outdated = outdatedAfter,
+    Duration freshWindowOverride = freshWindow,
+    Duration outdatedWindowOverride = outdatedAfter,
   }) {
     if (historical) return fromNetwork ? DataFreshness.fresh : DataFreshness.cached;
     final age = now.difference(fetchedAt);
-    if (fromNetwork || age < fresh) return DataFreshness.fresh;
-    return age > outdated ? DataFreshness.outdated : DataFreshness.cached;
+    if (fromNetwork || age < freshWindowOverride) return DataFreshness.fresh;
+    return age > outdatedWindowOverride ? DataFreshness.outdated : DataFreshness.cached;
   }
 }

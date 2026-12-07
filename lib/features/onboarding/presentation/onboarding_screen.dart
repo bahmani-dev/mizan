@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -43,14 +43,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               onPageChanged: (i) => setState(() => _page = i),
               itemBuilder: (_, i) => Padding(
                 padding: const EdgeInsets.all(32),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(_icons[i], size: 96, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(height: 32),
-                  Text('onb${i + 1}_title'.tr(),
-                      textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
-                  const SizedBox(height: 16),
-                  Text('onb${i + 1}_body'.tr(), textAlign: TextAlign.center),
-                ]),
+                child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(_icons[i],
+                          size: 96,
+                          color: Theme.of(context).colorScheme.primary),
+                      const SizedBox(height: 32),
+                      Text('onb${i + 1}_title'.tr(),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.headlineSmall),
+                      const SizedBox(height: 16),
+                      Text('onb${i + 1}_body'.tr(),
+                          textAlign: TextAlign.center),
+                    ]),
               ),
             ),
           ),
@@ -62,7 +68,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 width: i == _page ? 24 : 8,
                 height: 8,
                 decoration: BoxDecoration(
-                  color: i == _page ? Theme.of(context).colorScheme.primary : Theme.of(context).disabledColor,
+                  color: i == _page
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).disabledColor,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -74,7 +82,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: FilledButton(
                 onPressed: last
                     ? _finish
-                    : () => _ctrl.nextPage(duration: const Duration(milliseconds: 250), curve: Curves.easeOut),
+                    : () => _ctrl.nextPage(
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeOut),
                 child: Text((last ? 'get_started' : 'next').tr()),
               ),
             ),

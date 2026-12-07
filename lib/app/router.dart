@@ -4,6 +4,8 @@ import '../features/calculator/presentation/calculator_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/exchange_rates/presentation/exchange_screen.dart';
 import '../features/gold_calculator/presentation/gold_screen.dart';
+import '../features/camera_distance/presentation/camera_distance_screen.dart';
+import '../features/notifications/presentation/notification_settings_screen.dart';
 import '../features/shareholder/presentation/shareholder_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/settings/presentation/settings_providers.dart';
@@ -30,5 +32,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     GoRoute(path: '/exchange', builder: (_, __) => const ExchangeScreen()),
     GoRoute(path: '/gold', builder: (_, __) => const GoldScreen()),
     GoRoute(path: '/shareholder', builder: (_, __) => const ShareholderScreen()),
+    GoRoute(path: '/distance', builder: (_, __) => const CameraDistanceScreen()),
+    GoRoute(path: '/notifications', builder: (_, __) => const NotificationSettingsScreen()),
   ]);
 });

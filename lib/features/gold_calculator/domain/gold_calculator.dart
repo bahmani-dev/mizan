@@ -39,7 +39,7 @@ class GoldCalculator {
     if (!price24.isFinite || price24 <= 0) throw const InvalidInputFailure('Price must be greater than zero');
     if (!supportedKarats.contains(karat)) throw const InvalidInputFailure('Unsupported karat');
     for (final p in pcts) {
-      if (!p.isFinite || p < 0 || p > 100) throw const PercentRangeFailure();
+      if (!p.isFinite || p < 0 || p > 100) throw PercentRangeFailure();
     }
   }
 
@@ -78,7 +78,7 @@ class GoldCalculator {
     double otherChargesPct = 0,
   }) {
     _check(weightGrams, karat, price24kPerGram, [deductionsPct, otherChargesPct]);
-    if (deductionsPct + otherChargesPct > 100) throw const PercentRangeFailure();
+    if (deductionsPct + otherChargesPct > 100) throw PercentRangeFailure();
     final pure = weightGrams * purity(karat);
     final gross = pure * price24kPerGram;
     final lines = [

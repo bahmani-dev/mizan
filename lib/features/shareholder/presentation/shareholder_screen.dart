@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/error/failure_l10n.dart';
@@ -62,9 +62,12 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
   }
 
   void _calculate() {
-    double? optional(TextEditingController c) => c.text.trim().isEmpty ? 0 : parseLocalizedNumber(c.text);
+    double? optional(TextEditingController c) =>
+        c.text.trim().isEmpty ? 0 : parseLocalizedNumber(c.text);
     final revenue = optional(_revenue), expenses = optional(_expenses);
-    final investment = mode == AllocationMode.byPercentage ? parseLocalizedNumber(_investment.text) : null;
+    final investment = mode == AllocationMode.byPercentage
+        ? parseLocalizedNumber(_investment.text)
+        : null;
     final inputs = <ShareholderInput>[];
     var valid = revenue != null && expenses != null;
     for (var i = 0; i < rows.length; i++) {
@@ -74,7 +77,8 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
         break;
       }
       final name = rows[i].name.text.trim();
-      inputs.add(ShareholderInput(name.isEmpty ? 'shareholder_n'.tr(args: ['${i + 1}']) : name, v));
+      inputs.add(ShareholderInput(
+          name.isEmpty ? 'shareholder_n'.tr(args: ['${i + 1}']) : name, v));
     }
     if (!valid) {
       setState(() {
@@ -122,8 +126,12 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
       body: ListView(padding: const EdgeInsets.all(16), children: [
         SegmentedButton<AllocationMode>(
           segments: [
-            ButtonSegment(value: AllocationMode.byContribution, label: Text('by_contribution'.tr())),
-            ButtonSegment(value: AllocationMode.byPercentage, label: Text('by_percentage'.tr())),
+            ButtonSegment(
+                value: AllocationMode.byContribution,
+                label: Text('by_contribution'.tr())),
+            ButtonSegment(
+                value: AllocationMode.byPercentage,
+                label: Text('by_percentage'.tr())),
           ],
           selected: {mode},
           onSelectionChanged: (s) => setState(() {
@@ -133,7 +141,10 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
           }),
         ),
         const SizedBox(height: 16),
-        if (byPct) ...[_num(_investment, 'total_investment'), const SizedBox(height: 12)],
+        if (byPct) ...[
+          _num(_investment, 'total_investment'),
+          const SizedBox(height: 12)
+        ],
         _num(_revenue, 'total_revenue'),
         const SizedBox(height: 12),
         _num(_expenses, 'total_expenses'),
@@ -141,7 +152,8 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
         Row(children: [
           Expanded(child: Text('shareholders'.tr(), style: text.titleMedium)),
           if (byPct)
-            TextButton(onPressed: _splitEqually, child: Text('split_equally'.tr())),
+            TextButton(
+                onPressed: _splitEqually, child: Text('split_equally'.tr())),
         ]),
         for (var i = 0; i < rows.length; i++)
           KeyedSubtree(
@@ -165,8 +177,12 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
                     flex: 2,
                     child: TextField(
                       controller: rows[i].value,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: InputDecoration(labelText: (byPct ? 'ownership_pct' : 'contribution_amount').tr()),
+                      keyboardType:
+                          const TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(
+                          labelText:
+                              (byPct ? 'ownership_pct' : 'contribution_amount')
+                                  .tr()),
                       onChanged: (_) => _changed(),
                     ),
                   ),
@@ -181,7 +197,8 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
                               result = null;
                             });
                             // Dispose after the frame so the removed TextFields can detach first.
-                            WidgetsBinding.instance.addPostFrameCallback((_) => removed.dispose());
+                            WidgetsBinding.instance
+                                .addPostFrameCallback((_) => removed.dispose());
                           }
                         : null,
                   ),
@@ -194,13 +211,18 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(children: [
               Icon(sumOk ? Icons.check_circle : Icons.error_outline,
-                  size: 18, color: sumOk ? _good(context) : Theme.of(context).colorScheme.error),
+                  size: 18,
+                  color: sumOk
+                      ? _good(context)
+                      : Theme.of(context).colorScheme.error),
               const SizedBox(width: 6),
               Directionality(
                 textDirection: TextDirection.ltr,
                 child: Text('percent_total'.tr(args: [formatRate(sum)]),
                     style: text.bodyMedium?.copyWith(
-                        color: sumOk ? null : Theme.of(context).colorScheme.error, fontWeight: FontWeight.w600)),
+                        color:
+                            sumOk ? null : Theme.of(context).colorScheme.error,
+                        fontWeight: FontWeight.w600)),
               ),
             ]),
           ),
@@ -222,7 +244,8 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
         if (error != null)
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            child: Text(error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ),
         if (result case final r?) _ResultCard(r),
         const SizedBox(height: 16),
@@ -234,25 +257,33 @@ class _ShareholderScreenState extends ConsumerState<ShareholderScreen> {
   }
 }
 
-Color _good(BuildContext c) =>
-    Theme.of(c).brightness == Brightness.dark ? Colors.greenAccent.shade200 : Colors.green.shade800;
-Color _bad(BuildContext c) =>
-    Theme.of(c).brightness == Brightness.dark ? Colors.redAccent.shade100 : Colors.red.shade800;
+Color _good(BuildContext c) => Theme.of(c).brightness == Brightness.dark
+    ? Colors.greenAccent.shade200
+    : Colors.green.shade800;
+Color _bad(BuildContext c) => Theme.of(c).brightness == Brightness.dark
+    ? Colors.redAccent.shade100
+    : Colors.red.shade800;
 
-String _signed(double v) => v > 0 ? '+${formatAmount(v)}' : (v < 0 ? '−${formatAmount(v.abs())}' : formatAmount(0));
+String _signed(double v) => v > 0
+    ? '+${formatAmount(v)}'
+    : (v < 0 ? '−${formatAmount(v.abs())}' : formatAmount(0));
 
 class _ResultCard extends StatelessWidget {
   final AllocationResult r;
   const _ResultCard(this.r);
 
-  Widget _row(BuildContext context, String label, String value, {bool bold = false, Color? color}) {
-    final style = (bold ? Theme.of(context).textTheme.titleMedium : Theme.of(context).textTheme.bodyMedium)
+  Widget _row(BuildContext context, String label, String value,
+      {bool bold = false, Color? color}) {
+    final style = (bold
+            ? Theme.of(context).textTheme.titleMedium
+            : Theme.of(context).textTheme.bodyMedium)
         ?.copyWith(color: color);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(children: [
         Expanded(child: Text(label, style: style)),
-        Directionality(textDirection: TextDirection.ltr, child: Text(value, style: style)),
+        Directionality(
+            textDirection: TextDirection.ltr, child: Text(value, style: style)),
       ]),
     );
   }
@@ -260,60 +291,74 @@ class _ResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final color = r.isProfit ? _good(context) : (r.isLoss ? _bad(context) : null);
-    final icon = r.isProfit ? Icons.trending_up : (r.isLoss ? Icons.trending_down : Icons.trending_flat);
-    final label = r.isLoss ? 'net_loss' : (r.isProfit ? 'net_profit' : 'net_result');
+    final color =
+        r.isProfit ? _good(context) : (r.isLoss ? _bad(context) : null);
+    final icon = r.isProfit
+        ? Icons.trending_up
+        : (r.isLoss ? Icons.trending_down : Icons.trending_flat);
+    final label =
+        r.isLoss ? 'net_loss' : (r.isProfit ? 'net_profit' : 'net_result');
 
     return Card(
       margin: const EdgeInsets.only(top: 16),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          _row(context, 'total_investment'.tr(), formatAmount(r.totalInvestment)),
+          _row(context, 'total_investment'.tr(),
+              formatAmount(r.totalInvestment)),
           _row(context, 'total_revenue'.tr(), formatAmount(r.revenue)),
           _row(context, 'total_expenses'.tr(), formatAmount(r.expenses)),
           const Divider(),
           Row(children: [
             Icon(icon, color: color),
             const SizedBox(width: 8),
-            Expanded(child: Text(label.tr(), style: text.titleMedium?.copyWith(color: color))),
+            Expanded(
+                child: Text(label.tr(),
+                    style: text.titleMedium?.copyWith(color: color))),
             Directionality(
               textDirection: TextDirection.ltr,
-              child: Text(_signed(r.net), style: text.titleLarge?.copyWith(color: color)),
+              child: Text(_signed(r.net),
+                  style: text.titleLarge?.copyWith(color: color)),
             ),
           ]),
           Directionality(
             textDirection: TextDirection.ltr,
-            child: Text('${formatAmount(r.revenue)} − ${formatAmount(r.expenses)} = ${_signed(r.net)}',
+            child: Text(
+                '${formatAmount(r.revenue)} − ${formatAmount(r.expenses)} = ${_signed(r.net)}',
                 style: text.bodySmall),
           ),
           const Divider(height: 24),
           for (final s in r.shares)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  Expanded(child: Text(s.name, style: text.titleSmall)),
-                  Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: Text(_signed(s.amount),
-                        style: text.titleMedium?.copyWith(
-                            color: s.amount > 0 ? _good(context) : (s.amount < 0 ? _bad(context) : null))),
-                  ),
-                ]),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Text(
-                    '${'ownership'.tr()} ${formatAmount(s.ownershipPercent)}%  ·  '
-                    '${'contribution_amount'.tr()} ${formatAmount(s.contribution)}  ·  '
-                    '${'roi'.tr()} ${_signed(s.returnPercent)}%',
-                    style: text.bodySmall,
-                  ),
-                ),
-              ]),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      Expanded(child: Text(s.name, style: text.titleSmall)),
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(_signed(s.amount),
+                            style: text.titleMedium?.copyWith(
+                                color: s.amount > 0
+                                    ? _good(context)
+                                    : (s.amount < 0 ? _bad(context) : null))),
+                      ),
+                    ]),
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Text(
+                        '${'ownership'.tr()} ${formatAmount(s.ownershipPercent)}%  ·  '
+                        '${'contribution_amount'.tr()} ${formatAmount(s.contribution)}  ·  '
+                        '${'roi'.tr()} ${_signed(s.returnPercent)}%',
+                        style: text.bodySmall,
+                      ),
+                    ),
+                  ]),
             ),
           const Divider(),
-          _row(context, 'check_sum'.tr(), _signed(r.allocatedTotal), bold: true),
+          _row(context, 'check_sum'.tr(), _signed(r.allocatedTotal),
+              bold: true),
         ]),
       ),
     );

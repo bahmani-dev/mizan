@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import '../../domain/entities.dart';
 
@@ -11,13 +11,26 @@ class FreshnessChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final (icon, key, color) = switch (freshness) {
-      DataFreshness.fresh => (Icons.check_circle, 'fresh', dark ? Colors.greenAccent.shade200 : Colors.green.shade800),
-      DataFreshness.cached => (Icons.history, 'cached', dark ? Colors.amber.shade300 : Colors.orange.shade900),
-      DataFreshness.outdated => (Icons.warning_amber_rounded, 'outdated', dark ? Colors.redAccent.shade100 : Colors.red.shade800),
+      DataFreshness.fresh => (
+          Icons.check_circle,
+          'fresh',
+          dark ? Colors.greenAccent.shade200 : Colors.green.shade800
+        ),
+      DataFreshness.cached => (
+          Icons.history,
+          'cached',
+          dark ? Colors.amber.shade300 : Colors.orange.shade900
+        ),
+      DataFreshness.outdated => (
+          Icons.warning_amber_rounded,
+          'outdated',
+          dark ? Colors.redAccent.shade100 : Colors.red.shade800
+        ),
     };
     return Chip(
       avatar: Icon(icon, size: 18, color: color),
-      label: Text(key.tr(), style: TextStyle(color: color, fontWeight: FontWeight.w600)),
+      label: Text(key.tr(),
+          style: TextStyle(color: color, fontWeight: FontWeight.w600)),
       visualDensity: VisualDensity.compact,
       side: BorderSide(color: color),
       backgroundColor: Colors.transparent,

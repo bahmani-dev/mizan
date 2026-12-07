@@ -14,6 +14,7 @@ const tools = [
   Tool('currency', '/exchange', Icons.currency_exchange),
   Tool('gold', '/gold', Icons.diamond),
   Tool('shareholder', '/shareholder', Icons.groups),
+  Tool('distance', '/distance', Icons.straighten),
 ];
 
 const topicIcons = <String, IconData>{

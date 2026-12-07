@@ -1,4 +1,6 @@
-import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:easy_localization/easy_localization.dart'
+    hide TextDirection
+    hide TextDirection;
 import 'package:flutter/material.dart';
 import '../../../core/error/failures.dart';
 import '../domain/expression_evaluator.dart';

@@ -3,7 +3,7 @@ description: Mizan - multilingual utility app (calculators, exchange rates, gold
 publish_to: none
 version: 1.0.0+1
 environment:
-  sdk: ">=3.3.0 <4.0.0"
+  sdk: ">=3.6.0 <4.0.0"
 dependencies:
   flutter: {sdk: flutter}
   flutter_localizations: {sdk: flutter}
@@ -18,6 +18,13 @@ dependencies:
   path_provider: ^2.1.3
   path: ^1.9.0
   flutter_native_splash: ^2.4.0
+  # Phase 3 + 7. Firebase / notifications versions were checked; the others resolve to the latest.
+  firebase_core: ^5.0.0
+  firebase_messaging: ^17.0.0
+  flutter_local_notifications: ^19.5.0
+  timezone: any
+  home_widget: any
+  camera: any
 dev_dependencies:
   flutter_test: {sdk: flutter}
   flutter_lints: ^4.0.0

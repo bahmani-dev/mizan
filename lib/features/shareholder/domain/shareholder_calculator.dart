@@ -95,8 +95,8 @@ class ShareholderCalculator {
       if (totalInvestment == null || !totalInvestment.isFinite || totalInvestment <= 0) {
         throw const InvalidInputFailure('Total investment is required');
       }
-      if (weights.any((w) => w > 100)) throw const PercentRangeFailure();
-      if ((sum - 100).abs() > percentTolerance) throw const AllocationMismatchFailure();
+      if (weights.any((w) => w > 100)) throw PercentRangeFailure();
+      if ((sum - 100).abs() > percentTolerance) throw AllocationMismatchFailure();
       investment = totalInvestment;
       contributions = [for (final w in weights) totalInvestment * w / sum];
     }

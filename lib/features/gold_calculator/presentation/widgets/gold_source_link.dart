@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -7,7 +7,8 @@ class GoldSourceLink extends StatelessWidget {
   const GoldSourceLink({super.key});
   @override
   Widget build(BuildContext context) => InkWell(
-        onTap: () => launchUrl(Uri.parse('https://goldapi.dev'), mode: LaunchMode.externalApplication),
+        onTap: () => launchUrl(Uri.parse('https://goldapi.dev'),
+            mode: LaunchMode.externalApplication),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Text(

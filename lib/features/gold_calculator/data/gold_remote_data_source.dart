@@ -30,7 +30,7 @@ class GoldApiRemoteDataSource implements GoldRemoteDataSource {
   @override
   Future<GoldKaratDto> fetchKarats() async {
     try {
-      if (config.isDirect && config.apiKey.isEmpty) throw const AuthFailure();
+      if (config.isDirect && config.apiKey.isEmpty) throw AuthFailure();
       final res = await dio.get<dynamic>('/karat', queryParameters: {'currency': 'USD'});
       final json = Map<String, dynamic>.from(res.data as Map);
       final grams = <int, double>{};
@@ -59,7 +59,7 @@ class GoldApiRemoteDataSource implements GoldRemoteDataSource {
         return const NetworkFailure();
       case DioExceptionType.badResponse:
         final code = e.response?.statusCode ?? 0;
-        if (code == 401 || code == 403) return const AuthFailure();
+        if (code == 401 || code == 403) return AuthFailure();
         if (code == 429) return const RateLimitFailure();
         if (code == 404) return const NotFoundFailure();
         return const ServerFailure(); // 400 unavailable, 503, 5xx

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../settings/presentation/settings_providers.dart';
+import '../../widgets/presentation/widget_providers.dart';
 import '../data/exchange_rate_local_data_source.dart';
 import '../data/exchange_rate_repository_impl.dart';
 import '../data/frankfurter_remote_data_source.dart';
@@ -29,9 +30,13 @@ class DashboardRatesNotifier extends AutoDisposeAsyncNotifier<RatesResult> {
   @override
   Future<RatesResult> build() => _load(false);
 
-  Future<RatesResult> _load(bool force) => ref
-      .read(exchangeRepositoryProvider)
-      .getLatestRates(base: dashboardTarget, quotes: dashboardCodes, forceRefresh: force);
+  Future<RatesResult> _load(bool force) async {
+    final r = await ref
+        .read(exchangeRepositoryProvider)
+        .getLatestRates(base: dashboardTarget, quotes: dashboardCodes, forceRefresh: force);
+    ref.read(widgetSyncProvider).update(rates: r.rates, updatedAt: r.fetchedAt); // home-screen widget
+    return r;
+  }
 
   Future<void> refresh() async {
     state = const AsyncLoading<RatesResult>().copyWithPrevious(state);

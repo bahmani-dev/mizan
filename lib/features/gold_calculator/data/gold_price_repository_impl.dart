@@ -21,8 +21,8 @@ class GoldPriceRepositoryImpl implements GoldPriceRepository {
         fetchedAt: p.fetchedAt,
         now: now,
         fromNetwork: false,
-        fresh: ttl,
-        outdated: outdatedAfter,
+        freshWindowOverride: ttl,
+        outdatedWindowOverride: outdatedAfter,
       );
 
   @override
