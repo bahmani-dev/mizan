@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../settings/presentation/language_menu.dart';
 import '../../settings/presentation/settings_providers.dart';
 import '../../exchange_rates/presentation/widgets/rates_card.dart';
+import '../../gold_calculator/presentation/widgets/gold_card.dart';
 import 'tool_catalog.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -80,6 +81,10 @@ class DashboardScreen extends ConsumerWidget {
         // 3. Exchange rates.
         header('exchange_rates'),
         const RatesCard(),
+
+        // 3b. Gold prices.
+        header('gold_prices'),
+        const GoldCard(),
 
         // 4. All tools.
         header('all_tools'),

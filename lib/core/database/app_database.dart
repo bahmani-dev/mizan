@@ -13,7 +13,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -24,6 +24,11 @@ class AppDatabase extends _$AppDatabase {
             await m.deleteTable('cached_rates');
             await m.createTable(cachedRates);
             await m.createTable(cachedCurrencies);
+          }
+          if (from < 3) {
+            // cached_gold_prices was unused before v3; recreate with provider timestamp.
+            await m.deleteTable('cached_gold_prices');
+            await m.createTable(cachedGoldPrices);
           }
         },
       );

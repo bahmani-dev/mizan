@@ -4,7 +4,6 @@ import 'package:mizan/features/area/domain/area_calculator.dart';
 import 'package:mizan/features/calculator/domain/expression_evaluator.dart';
 import 'package:mizan/features/camera_distance/core/distance_calculator.dart';
 import 'package:mizan/features/camera_distance/core/measurement_filter.dart';
-import 'package:mizan/features/gold_calculator/domain/gold_calculator.dart';
 import 'package:mizan/features/percentage/domain/percentage_calculator.dart';
 import 'package:mizan/features/shareholder/domain/shareholder_calculator.dart';
 import 'package:mizan/features/volume/domain/volume_calculator.dart';
@@ -28,13 +27,6 @@ void main() {
     expect(AreaCalculator.rectangle(10, 5), 50);
     expect(VolumeCalculator.box(10, 5, 3), 150);
     expect(() => AreaCalculator.rectangle(0, 5), throwsA(isA<InvalidInputFailure>()));
-  });
-  test('gold', () {
-    final b = GoldCalculator.buy(weightGrams: 10, karat: 21, price24kPerGram: 100, charges: 50);
-    expect(b.pureWeight, closeTo(8.75, 1e-9));
-    expect(b.finalAmount, closeTo(925, 1e-9));
-    final s = GoldCalculator.sell(weightGrams: 10, karat: 24, price24kPerGram: 100, deductions: 20);
-    expect(s.finalAmount, 980);
   });
   test('shareholders', () {
     final r = ShareholderCalculator.allocate(

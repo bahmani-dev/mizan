@@ -41,15 +41,18 @@ class FreshnessPolicy {
   static const freshWindow = Duration(minutes: 15);
   static const outdatedAfter = Duration(hours: 36);
 
+  /// Defaults suit daily FX rates; gold passes tighter windows.
   static DataFreshness evaluate({
     required DateTime fetchedAt,
     required DateTime now,
     required bool fromNetwork,
     bool historical = false,
+    Duration fresh = freshWindow,
+    Duration outdated = outdatedAfter,
   }) {
     if (historical) return fromNetwork ? DataFreshness.fresh : DataFreshness.cached;
     final age = now.difference(fetchedAt);
-    if (fromNetwork || age < freshWindow) return DataFreshness.fresh;
-    return age > outdatedAfter ? DataFreshness.outdated : DataFreshness.cached;
+    if (fromNetwork || age < fresh) return DataFreshness.fresh;
+    return age > outdated ? DataFreshness.outdated : DataFreshness.cached;
   }
 }

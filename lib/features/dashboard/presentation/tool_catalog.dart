@@ -12,6 +12,7 @@ const tools = [
   Tool('area', '/area', Icons.square_foot),
   Tool('volume', '/volume', Icons.view_in_ar),
   Tool('currency', '/exchange', Icons.currency_exchange),
+  Tool('gold', '/gold', Icons.diamond),
 ];
 
 const topicIcons = <String, IconData>{

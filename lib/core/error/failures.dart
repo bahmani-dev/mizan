@@ -37,3 +37,12 @@ class ParseFailure extends Failure {
 class HistoricalRateUnavailableFailure extends Failure {
   const HistoricalRateUnavailableFailure([super.message = 'Historical rate unavailable']);
 }
+
+/// Missing / invalid / disabled API key for the gold price service.
+class AuthFailure extends Failure {
+  const AuthFailure([super.message = 'Gold API key missing or invalid']);
+}
+
+class PercentRangeFailure extends InvalidInputFailure {
+  const PercentRangeFailure() : super('Percentage out of range');
+}

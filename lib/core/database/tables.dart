@@ -44,10 +44,12 @@ class CachedCurrencies extends Table {
   Set<Column> get primaryKey => {code};
 }
 
+/// Gold spot price per gram (24K) in USD; other currencies are derived with FX rates.
 class CachedGoldPrices extends Table {
   TextColumn get currency => text()();
   RealColumn get pricePerGram24k => real()();
-  DateTimeColumn get fetchedAt => dateTime()();
+  DateTimeColumn get providerUpdatedAt => dateTime()(); // time computed by the provider
+  DateTimeColumn get fetchedAt => dateTime()(); // when this device retrieved it
   @override
   Set<Column> get primaryKey => {currency};
 }
