@@ -3,6 +3,7 @@ import 'failures.dart';
 
 String failureMessage(Object e) => switch (e) {
       AuthFailure() => 'err_gold_auth'.tr(),
+      AllocationMismatchFailure() => 'err_percent_sum'.tr(),
       PercentRangeFailure() => 'err_pct_range'.tr(),
       NetworkFailure() => 'err_network'.tr(),
       ServerFailure() => 'err_server'.tr(),

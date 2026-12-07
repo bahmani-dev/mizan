@@ -13,6 +13,7 @@ const tools = [
   Tool('volume', '/volume', Icons.view_in_ar),
   Tool('currency', '/exchange', Icons.currency_exchange),
   Tool('gold', '/gold', Icons.diamond),
+  Tool('shareholder', '/shareholder', Icons.groups),
 ];
 
 const topicIcons = <String, IconData>{

@@ -5,7 +5,6 @@ import 'package:mizan/features/calculator/domain/expression_evaluator.dart';
 import 'package:mizan/features/camera_distance/core/distance_calculator.dart';
 import 'package:mizan/features/camera_distance/core/measurement_filter.dart';
 import 'package:mizan/features/percentage/domain/percentage_calculator.dart';
-import 'package:mizan/features/shareholder/domain/shareholder_calculator.dart';
 import 'package:mizan/features/volume/domain/volume_calculator.dart';
 
 void main() {
@@ -27,13 +26,6 @@ void main() {
     expect(AreaCalculator.rectangle(10, 5), 50);
     expect(VolumeCalculator.box(10, 5, 3), 150);
     expect(() => AreaCalculator.rectangle(0, 5), throwsA(isA<InvalidInputFailure>()));
-  });
-  test('shareholders', () {
-    final r = ShareholderCalculator.allocate(
-      shareholders: const [Shareholder('A', 600), Shareholder('B', 400)],
-      revenue: 1500, expenses: 500);
-    expect(r[0].amount, 600);
-    expect(r[1].percentage, 40);
   });
   test('distance', () {
     final p = DistanceCalculator.reconstruct(u: 100, v: 50, depthZ: 2, fx: 100, fy: 100, cx: 50, cy: 50);

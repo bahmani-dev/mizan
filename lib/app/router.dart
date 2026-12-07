@@ -4,6 +4,7 @@ import '../features/calculator/presentation/calculator_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/exchange_rates/presentation/exchange_screen.dart';
 import '../features/gold_calculator/presentation/gold_screen.dart';
+import '../features/shareholder/presentation/shareholder_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/settings/presentation/settings_providers.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -28,5 +29,6 @@ final routerProvider = Provider<GoRouter>((ref) {
     GoRoute(path: '/volume', builder: (_, __) => const VolumeScreen()),
     GoRoute(path: '/exchange', builder: (_, __) => const ExchangeScreen()),
     GoRoute(path: '/gold', builder: (_, __) => const GoldScreen()),
+    GoRoute(path: '/shareholder', builder: (_, __) => const ShareholderScreen()),
   ]);
 });

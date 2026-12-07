@@ -46,3 +46,8 @@ class AuthFailure extends Failure {
 class PercentRangeFailure extends InvalidInputFailure {
   const PercentRangeFailure() : super('Percentage out of range');
 }
+
+/// Ownership percentages do not add up to 100.
+class AllocationMismatchFailure extends InvalidInputFailure {
+  const AllocationMismatchFailure() : super('Percentages must add up to 100');
+}

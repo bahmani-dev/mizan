@@ -1217,6 +1217,12 @@ class $CachedGoldPricesTable extends CachedGoldPrices
   late final GeneratedColumn<double> pricePerGram24k = GeneratedColumn<double>(
       'price_per_gram24k', aliasedName, false,
       type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _providerUpdatedAtMeta =
+      const VerificationMeta('providerUpdatedAt');
+  @override
+  late final GeneratedColumn<DateTime> providerUpdatedAt =
+      GeneratedColumn<DateTime>('provider_updated_at', aliasedName, false,
+          type: DriftSqlType.dateTime, requiredDuringInsert: true);
   static const VerificationMeta _fetchedAtMeta =
       const VerificationMeta('fetchedAt');
   @override
@@ -1224,7 +1230,8 @@ class $CachedGoldPricesTable extends CachedGoldPrices
       'fetched_at', aliasedName, false,
       type: DriftSqlType.dateTime, requiredDuringInsert: true);
   @override
-  List<GeneratedColumn> get $columns => [currency, pricePerGram24k, fetchedAt];
+  List<GeneratedColumn> get $columns =>
+      [currency, pricePerGram24k, providerUpdatedAt, fetchedAt];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1249,6 +1256,14 @@ class $CachedGoldPricesTable extends CachedGoldPrices
     } else if (isInserting) {
       context.missing(_pricePerGram24kMeta);
     }
+    if (data.containsKey('provider_updated_at')) {
+      context.handle(
+          _providerUpdatedAtMeta,
+          providerUpdatedAt.isAcceptableOrUnknown(
+              data['provider_updated_at']!, _providerUpdatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_providerUpdatedAtMeta);
+    }
     if (data.containsKey('fetched_at')) {
       context.handle(_fetchedAtMeta,
           fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta));
@@ -1268,6 +1283,9 @@ class $CachedGoldPricesTable extends CachedGoldPrices
           .read(DriftSqlType.string, data['${effectivePrefix}currency'])!,
       pricePerGram24k: attachedDatabase.typeMapping.read(
           DriftSqlType.double, data['${effectivePrefix}price_per_gram24k'])!,
+      providerUpdatedAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime,
+          data['${effectivePrefix}provider_updated_at'])!,
       fetchedAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}fetched_at'])!,
     );
@@ -1282,16 +1300,19 @@ class $CachedGoldPricesTable extends CachedGoldPrices
 class CachedGoldPrice extends DataClass implements Insertable<CachedGoldPrice> {
   final String currency;
   final double pricePerGram24k;
+  final DateTime providerUpdatedAt;
   final DateTime fetchedAt;
   const CachedGoldPrice(
       {required this.currency,
       required this.pricePerGram24k,
+      required this.providerUpdatedAt,
       required this.fetchedAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['currency'] = Variable<String>(currency);
     map['price_per_gram24k'] = Variable<double>(pricePerGram24k);
+    map['provider_updated_at'] = Variable<DateTime>(providerUpdatedAt);
     map['fetched_at'] = Variable<DateTime>(fetchedAt);
     return map;
   }
@@ -1300,6 +1321,7 @@ class CachedGoldPrice extends DataClass implements Insertable<CachedGoldPrice> {
     return CachedGoldPricesCompanion(
       currency: Value(currency),
       pricePerGram24k: Value(pricePerGram24k),
+      providerUpdatedAt: Value(providerUpdatedAt),
       fetchedAt: Value(fetchedAt),
     );
   }
@@ -1310,6 +1332,8 @@ class CachedGoldPrice extends DataClass implements Insertable<CachedGoldPrice> {
     return CachedGoldPrice(
       currency: serializer.fromJson<String>(json['currency']),
       pricePerGram24k: serializer.fromJson<double>(json['pricePerGram24k']),
+      providerUpdatedAt:
+          serializer.fromJson<DateTime>(json['providerUpdatedAt']),
       fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
     );
   }
@@ -1319,15 +1343,20 @@ class CachedGoldPrice extends DataClass implements Insertable<CachedGoldPrice> {
     return <String, dynamic>{
       'currency': serializer.toJson<String>(currency),
       'pricePerGram24k': serializer.toJson<double>(pricePerGram24k),
+      'providerUpdatedAt': serializer.toJson<DateTime>(providerUpdatedAt),
       'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
     };
   }
 
   CachedGoldPrice copyWith(
-          {String? currency, double? pricePerGram24k, DateTime? fetchedAt}) =>
+          {String? currency,
+          double? pricePerGram24k,
+          DateTime? providerUpdatedAt,
+          DateTime? fetchedAt}) =>
       CachedGoldPrice(
         currency: currency ?? this.currency,
         pricePerGram24k: pricePerGram24k ?? this.pricePerGram24k,
+        providerUpdatedAt: providerUpdatedAt ?? this.providerUpdatedAt,
         fetchedAt: fetchedAt ?? this.fetchedAt,
       );
   CachedGoldPrice copyWithCompanion(CachedGoldPricesCompanion data) {
@@ -1336,6 +1365,9 @@ class CachedGoldPrice extends DataClass implements Insertable<CachedGoldPrice> {
       pricePerGram24k: data.pricePerGram24k.present
           ? data.pricePerGram24k.value
           : this.pricePerGram24k,
+      providerUpdatedAt: data.providerUpdatedAt.present
+          ? data.providerUpdatedAt.value
+          : this.providerUpdatedAt,
       fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
     );
   }
@@ -1345,50 +1377,59 @@ class CachedGoldPrice extends DataClass implements Insertable<CachedGoldPrice> {
     return (StringBuffer('CachedGoldPrice(')
           ..write('currency: $currency, ')
           ..write('pricePerGram24k: $pricePerGram24k, ')
+          ..write('providerUpdatedAt: $providerUpdatedAt, ')
           ..write('fetchedAt: $fetchedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(currency, pricePerGram24k, fetchedAt);
+  int get hashCode =>
+      Object.hash(currency, pricePerGram24k, providerUpdatedAt, fetchedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CachedGoldPrice &&
           other.currency == this.currency &&
           other.pricePerGram24k == this.pricePerGram24k &&
+          other.providerUpdatedAt == this.providerUpdatedAt &&
           other.fetchedAt == this.fetchedAt);
 }
 
 class CachedGoldPricesCompanion extends UpdateCompanion<CachedGoldPrice> {
   final Value<String> currency;
   final Value<double> pricePerGram24k;
+  final Value<DateTime> providerUpdatedAt;
   final Value<DateTime> fetchedAt;
   final Value<int> rowid;
   const CachedGoldPricesCompanion({
     this.currency = const Value.absent(),
     this.pricePerGram24k = const Value.absent(),
+    this.providerUpdatedAt = const Value.absent(),
     this.fetchedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CachedGoldPricesCompanion.insert({
     required String currency,
     required double pricePerGram24k,
+    required DateTime providerUpdatedAt,
     required DateTime fetchedAt,
     this.rowid = const Value.absent(),
   })  : currency = Value(currency),
         pricePerGram24k = Value(pricePerGram24k),
+        providerUpdatedAt = Value(providerUpdatedAt),
         fetchedAt = Value(fetchedAt);
   static Insertable<CachedGoldPrice> custom({
     Expression<String>? currency,
     Expression<double>? pricePerGram24k,
+    Expression<DateTime>? providerUpdatedAt,
     Expression<DateTime>? fetchedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (currency != null) 'currency': currency,
       if (pricePerGram24k != null) 'price_per_gram24k': pricePerGram24k,
+      if (providerUpdatedAt != null) 'provider_updated_at': providerUpdatedAt,
       if (fetchedAt != null) 'fetched_at': fetchedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1397,11 +1438,13 @@ class CachedGoldPricesCompanion extends UpdateCompanion<CachedGoldPrice> {
   CachedGoldPricesCompanion copyWith(
       {Value<String>? currency,
       Value<double>? pricePerGram24k,
+      Value<DateTime>? providerUpdatedAt,
       Value<DateTime>? fetchedAt,
       Value<int>? rowid}) {
     return CachedGoldPricesCompanion(
       currency: currency ?? this.currency,
       pricePerGram24k: pricePerGram24k ?? this.pricePerGram24k,
+      providerUpdatedAt: providerUpdatedAt ?? this.providerUpdatedAt,
       fetchedAt: fetchedAt ?? this.fetchedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1415,6 +1458,9 @@ class CachedGoldPricesCompanion extends UpdateCompanion<CachedGoldPrice> {
     }
     if (pricePerGram24k.present) {
       map['price_per_gram24k'] = Variable<double>(pricePerGram24k.value);
+    }
+    if (providerUpdatedAt.present) {
+      map['provider_updated_at'] = Variable<DateTime>(providerUpdatedAt.value);
     }
     if (fetchedAt.present) {
       map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
@@ -1430,6 +1476,7 @@ class CachedGoldPricesCompanion extends UpdateCompanion<CachedGoldPrice> {
     return (StringBuffer('CachedGoldPricesCompanion(')
           ..write('currency: $currency, ')
           ..write('pricePerGram24k: $pricePerGram24k, ')
+          ..write('providerUpdatedAt: $providerUpdatedAt, ')
           ..write('fetchedAt: $fetchedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -2199,6 +2246,7 @@ typedef $$CachedGoldPricesTableCreateCompanionBuilder
     = CachedGoldPricesCompanion Function({
   required String currency,
   required double pricePerGram24k,
+  required DateTime providerUpdatedAt,
   required DateTime fetchedAt,
   Value<int> rowid,
 });
@@ -2206,6 +2254,7 @@ typedef $$CachedGoldPricesTableUpdateCompanionBuilder
     = CachedGoldPricesCompanion Function({
   Value<String> currency,
   Value<double> pricePerGram24k,
+  Value<DateTime> providerUpdatedAt,
   Value<DateTime> fetchedAt,
   Value<int> rowid,
 });
@@ -2224,6 +2273,10 @@ class $$CachedGoldPricesTableFilterComposer
 
   ColumnFilters<double> get pricePerGram24k => $composableBuilder(
       column: $table.pricePerGram24k,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get providerUpdatedAt => $composableBuilder(
+      column: $table.providerUpdatedAt,
       builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
@@ -2246,6 +2299,10 @@ class $$CachedGoldPricesTableOrderingComposer
       column: $table.pricePerGram24k,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<DateTime> get providerUpdatedAt => $composableBuilder(
+      column: $table.providerUpdatedAt,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
       column: $table.fetchedAt, builder: (column) => ColumnOrderings(column));
 }
@@ -2264,6 +2321,9 @@ class $$CachedGoldPricesTableAnnotationComposer
 
   GeneratedColumn<double> get pricePerGram24k => $composableBuilder(
       column: $table.pricePerGram24k, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get providerUpdatedAt => $composableBuilder(
+      column: $table.providerUpdatedAt, builder: (column) => column);
 
   GeneratedColumn<DateTime> get fetchedAt =>
       $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
@@ -2298,24 +2358,28 @@ class $$CachedGoldPricesTableTableManager extends RootTableManager<
           updateCompanionCallback: ({
             Value<String> currency = const Value.absent(),
             Value<double> pricePerGram24k = const Value.absent(),
+            Value<DateTime> providerUpdatedAt = const Value.absent(),
             Value<DateTime> fetchedAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               CachedGoldPricesCompanion(
             currency: currency,
             pricePerGram24k: pricePerGram24k,
+            providerUpdatedAt: providerUpdatedAt,
             fetchedAt: fetchedAt,
             rowid: rowid,
           ),
           createCompanionCallback: ({
             required String currency,
             required double pricePerGram24k,
+            required DateTime providerUpdatedAt,
             required DateTime fetchedAt,
             Value<int> rowid = const Value.absent(),
           }) =>
               CachedGoldPricesCompanion.insert(
             currency: currency,
             pricePerGram24k: pricePerGram24k,
+            providerUpdatedAt: providerUpdatedAt,
             fetchedAt: fetchedAt,
             rowid: rowid,
           ),
